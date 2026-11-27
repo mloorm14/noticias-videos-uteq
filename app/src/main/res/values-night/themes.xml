@@ -1,0 +1,7 @@
+<resources>
+    <style name="Base.Theme.Noticiasuteq" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#145B39</item>
+        <item name="android:statusBarColor">#145B39</item>
+        <item name="android:navigationBarColor">#145B39</item>
+    </style>
+</resources>
