@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">noticias-uteq</string>
+    <string name="app_name">Publicaciones UTEQ</string>
+    <string name="universidad">Universidad Técnica Estatal de Quevedo</string>
+    <string name="noticias">Noticias</string>
+    <string name="videos">Videos</string>
+    <string name="revistas">Revistas</string>
+    <string name="retry">Reintentar</string>
+    <string name="read">Leer noticia</string>
+    <string name="watch">Ver video</string>
+    <string name="open">Abrir revista</string>
+    <string name="latest">Actualidad</string>
+    <string name="weekly">Videos semanales</string>
+    <string name="library">Biblioteca de revistas</string>
+    <string name="loading">Cargando publicaciones…</string>
+    <string name="empty">Todavía no hay publicaciones.</string>
+    <string name="error">No se pudieron cargar las publicaciones. Revisa tu conexión.</string>
 </resources>

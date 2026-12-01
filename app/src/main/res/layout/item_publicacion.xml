@@ -1,50 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="12dp">
-
-    <TextView
-        android:id="@+id/categoria"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#000000"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/titulo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="#000000"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <ImageView
-        android:id="@+id/imagen"
-        android:layout_width="260dp"
-        android:layout_height="180dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:contentDescription="Imagen de la publicación"
-        android:scaleType="centerCrop" />
-
-    <TextView
-        android:id="@+id/fecha"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="#000000"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/enlace"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:gravity="center_vertical"
-        android:text="Abrir enlace"
-        android:textColor="#0000FF"
-        android:textSize="16sp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/sheet" android:clipToOutline="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="168dp">
+        <ImageView android:id="@+id/imagen" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:background="@color/placeholder"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/inset" android:orientation="vertical">
+        <TextView android:id="@+id/categoria" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialAction" />
+        <TextView android:id="@+id/titulo" android:maxLines="5" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialTitle" android:layout_marginVertical="4dp"/>
+        <TextView android:id="@+id/fecha" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialCaption" />
+        <TextView android:id="@+id/enlace" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/EditorialAction" android:layout_marginTop="8dp" android:drawableEnd="@drawable/ic_external" android:drawablePadding="6dp" android:gravity="center_vertical" android:text="@string/read"/>
+    </LinearLayout>
 </LinearLayout>

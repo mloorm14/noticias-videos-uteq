@@ -1,0 +1,6 @@
+<resources>
+    <style name="EditorialHeadline"><item name="android:fontFamily">serif</item><item name="android:textSize">32sp</item><item name="android:textColor">@color/ink</item></style>
+    <style name="EditorialTitle"><item name="android:fontFamily">serif</item><item name="android:textSize">21sp</item><item name="android:textColor">@color/ink</item></style>
+    <style name="EditorialCaption"><item name="android:fontFamily">sans-serif</item><item name="android:textSize">13sp</item><item name="android:textColor">@color/muted</item></style>
+    <style name="EditorialAction"><item name="android:fontFamily">sans-serif-medium</item><item name="android:textSize">14sp</item><item name="android:textColor">@color/accent</item></style>
+</resources>

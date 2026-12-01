@@ -3,8 +3,11 @@ package com.example.noticias_uteq
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import android.widget.ListView
 import android.widget.TextView
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,39 +29,67 @@ class MainActivity : AppCompatActivity() {
     private var consulta: Job? = null
     private lateinit var lista: ListView
     private lateinit var mensaje: TextView
-    private lateinit var botones: List<Button>
+    private lateinit var retry: Button
+    private lateinit var progress: View
+    private val positions = IntArray(3)
+    private val offsets = IntArray(3)
     private var seccion = NOTICIAS
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
         lista = findViewById(R.id.lista)
         mensaje = findViewById(R.id.mensaje)
-        botones = listOf(findViewById(R.id.btnNoticias), findViewById(R.id.btnVideos), findViewById(R.id.btnRevistas))
-        botones.forEachIndexed { index, button -> button.setOnClickListener { cargar(index) } }
-        cargar(savedInstanceState?.getInt("seccion") ?: NOTICIAS)
+        retry = findViewById(R.id.retry)
+        progress = findViewById(R.id.progress)
+        retry.setOnClickListener { cargar(seccion) }
+        val nav = findViewById<BottomNavigationView>(R.id.navigation)
+        val ids = listOf(R.id.noticias, R.id.videos, R.id.revistas)
+        seccion = savedInstanceState?.getInt("seccion") ?: NOTICIAS
+        savedInstanceState?.getIntArray("positions")?.copyInto(positions)
+        savedInstanceState?.getIntArray("offsets")?.copyInto(offsets)
+        nav.selectedItemId = ids[seccion]
+        nav.setOnItemSelectedListener {
+            val index = ids.indexOf(it.itemId)
+            if (index != seccion) cargar(index)
+            true
+        }
+        cargar(seccion)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        recordarPosicion()
+        outState.putIntArray("positions", positions)
+        outState.putIntArray("offsets", offsets)
         outState.putInt("seccion", seccion)
         super.onSaveInstanceState(outState)
     }
 
+    private fun recordarPosicion() {
+        val first = lista.getChildAt(0) ?: return
+        positions[seccion] = lista.firstVisiblePosition
+        offsets[seccion] = first.top
+    }
+
     private fun cargar(index: Int) {
+        recordarPosicion()
         seccion = index
         consulta?.cancel()
-        botones.forEachIndexed { i, button -> button.alpha = if (i == index) 1f else 0.65f }
-        findViewById<TextView>(R.id.tituloSeccion).text =
-            listOf("Noticias UTEQ", "Videos semanales", "Revistas mensuales")[index]
+        retry.visibility = View.GONE
+        progress.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.tituloSeccion).setText(
+            listOf(R.string.latest, R.string.weekly, R.string.library)[index]
+        )
         lista.adapter = null
         mensaje.visibility = View.VISIBLE
-        mensaje.text = "Cargando..."
+        mensaje.setText(R.string.loading)
         consulta = lifecycleScope.launch {
             try {
                 val tabla = listOf("noticias", "videos_youtube", "revistas")[index]
@@ -72,12 +103,18 @@ class MainActivity : AppCompatActivity() {
                     limit(10)
                 }.decodeList<Publicacion>()
                 lista.adapter = PublicacionAdapter(this@MainActivity, publicaciones, index)
-                mensaje.text = if (publicaciones.isEmpty()) "No hay publicaciones disponibles." else ""
+                lista.setSelectionFromTop(positions[index], offsets[index])
+                lista.alpha = 0f
+                lista.animate().alpha(1f).setDuration(140).start()
+                progress.visibility = View.GONE
+                mensaje.setText(R.string.empty)
                 mensaje.visibility = if (publicaciones.isEmpty()) View.VISIBLE else View.GONE
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                mensaje.text = "No se pudieron cargar los datos. Comprueba tu conexión e inténtalo de nuevo."
+                progress.visibility = View.GONE
+                retry.visibility = View.VISIBLE
+                mensaje.setText(R.string.error)
             }
         }
     }

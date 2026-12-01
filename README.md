@@ -1,44 +1,36 @@
-# Noticias, videos y revistas UTEQ
+# Publicaciones UTEQ
 
-Aplicación Android realizada como práctica individual de clase. Consulta Supabase y muestra hasta diez noticias, videos semanales y revistas mensuales recientes.
+Aplicación Android de consulta de noticias, videos semanales y revistas mensuales de la Universidad Técnica Estatal de Quevedo. Proyecto académico individual de **Loor Medranda Marlon Taylor** ([mloorm14](https://github.com/mloorm14)).
 
-## Tecnologías
+| Noticias | Videos | Revistas |
+| --- | --- | --- |
+| ![Feed de noticias](img/noticias.png) | ![Videos semanales](img/videos.png) | ![Biblioteca de revistas](img/revistas.png) |
 
-- Kotlin y Android Views con layouts XML y ListView
-- Supabase PostgREST y corrutinas de Kotlin
-- Glide para las imágenes e Intent para abrir enlaces
+## Lectura y navegación
 
-## Configuración y ejecución
+La barra inferior permite alternar entre las tres colecciones y recuperar la posición de lectura. Noticias destaca la publicación más reciente. Videos muestra miniaturas panorámicas y Revistas conserva las proporciones de cada portada. Al tocar una publicación se abre su enlace en una aplicación externa.
 
-1. Abre el proyecto en Android Studio.
-2. Agrega a `local.properties` la URL y la clave pública (publishable o anon) de tu proyecto Supabase, conservando la configuración del SDK:
+Cada sección consulta hasta diez registros de Supabase. Noticias y Videos se ordenan por fecha descendente. Revistas se ordena por año y mes descendentes. La interfaz sigue el tema claro u oscuro del dispositivo e incluye estados de carga, colección vacía y reintento de conexión.
+
+## Tecnología
+
+Kotlin, Android Views con XML y ListView, Material Components, Glide, corrutinas y Supabase PostgREST. El inicio usa AndroidX Core SplashScreen. El logotipo horizontal y el escudo proceden del [portal de la UTEQ](https://www.uteq.edu.ec/es/). Este proyecto académico no implica respaldo institucional.
+
+## Configuración
+
+1. Clona el repositorio y abre la carpeta raíz en Android Studio. Instala el SDK de Android 37.
+2. Conserva la ruta de SDK en `local.properties` y añade estas dos propiedades con los valores de tu proyecto:
 
    ```properties
    SUPABASE_URL=https://tu-proyecto.supabase.co
    SUPABASE_KEY=tu-clave-publica
    ```
 
-3. Comprueba que existan las tablas `noticias`, `videos_youtube` y `revistas`, y que sus políticas permitan la lectura pública. No uses una clave `service_role`.
-4. Sincroniza Gradle y ejecuta la aplicación en un dispositivo con conexión a Internet. Usa los botones superiores para cambiar de sección.
+3. Usa una clave pública *publishable* o *anon* y políticas de lectura adecuadas para las tablas `noticias`, `videos_youtube` y `revistas`. La clave de cliente se incluye en la aplicación. Mantén las claves privadas y de servicio fuera del cliente y del repositorio.
+4. Sincroniza Gradle y ejecuta el módulo **app** en un dispositivo con Android 7.0 o superior y conexión a Internet. En Windows puedes compilar con `.\gradlew.bat :app:assembleDebug` y ejecutar las pruebas locales con `.\gradlew.bat :app:testDebugUnitTest`. En macOS o Linux usa `./gradlew`.
 
-## Datos SQL
+## Notas sobre los datos académicos
 
-Si las tablas aún no existen, ejecuta primero `01_uteq_tablas.sql` en el editor SQL de Supabase. Después ejecuta los archivos de inserción de noticias, videos y revistas, en cualquier orden. Revisa antes su contenido y el estado de tu base: el primer archivo crea tablas y políticas y no está preparado para ejecutarse repetidamente sobre tablas existentes.
+Si utilizas los scripts SQL originales de la práctica, el orden previsto es `01_uteq_tablas.sql` seguido de los scripts de inserción. Los scripts se distribuyen por separado. El primero crea tablas y políticas y debe revisarse antes de utilizarlo sobre una base existente.
 
-El archivo de videos advierte que las fechas `0026-11-17` y `2005-07-01` son sospechosas. Se conservan tal como están; al ordenar por fecha descendente aparecerán como antiguas y probablemente no figuren entre los diez primeros videos. Verifica las fechas originales antes de corregirlas.
-
-No publiques `local.properties` ni claves secretas.
-
-## Capturas de pantalla
-
-### Noticias
-
-![Noticias](img/noticias.png)
-
-### Videos
-
-![Videos](img/videos.png)
-
-### Revistas
-
-![Revistas](img/revistas.png)
+El material de videos incluye dos fechas que requieren revisión en origen, `0026-11-17` y `2005-07-01`. La aplicación respeta esos valores y el orden cronológico de la consulta.

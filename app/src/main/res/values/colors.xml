@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="brand">#004525</color>
+    <color name="accent">#00572D</color>
+    <color name="gold">#CCA331</color>
+    <color name="paper">#F5F6F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#16271E</color>
+    <color name="muted">#536359</color>
+    <color name="placeholder">#E1E9E3</color>
 </resources>

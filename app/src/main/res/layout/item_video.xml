@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/sheet" android:clipToOutline="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="168dp">
+        <ImageView android:id="@+id/imagen" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:background="@color/placeholder"/>
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="bottom|start" android:layout_margin="12dp" android:background="@drawable/play_disc" android:padding="9dp" android:src="@drawable/ic_play" android:importantForAccessibility="no"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/inset" android:orientation="vertical">
+        <TextView android:id="@+id/categoria" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialAction" />
+        <TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialTitle" android:layout_marginVertical="4dp"/>
+        <TextView android:id="@+id/fecha" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/EditorialCaption" />
+        <TextView android:id="@+id/enlace" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/EditorialAction" android:layout_marginTop="8dp" android:drawableEnd="@drawable/ic_external" android:drawablePadding="6dp" android:gravity="center_vertical" android:text="@string/watch"/>
+    </LinearLayout>
+</LinearLayout>
